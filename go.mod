@@ -5,6 +5,16 @@ go 1.26.3
 replace (
 	// Should not be updated to 0.2.6 due to a bug (https://github.com/jfrog/jfrog-cli-core/pull/372)
 	github.com/c-bata/go-prompt => github.com/c-bata/go-prompt v0.2.5
+
+	// TEMPORARY JGC-473 cross-repo coordination — REMOVE the 4 replaces below before merge.
+	// jfrog-cli-core's JGC-473 PR has MERGED, so core is now a normal require to its master
+	// pseudo-version (no replace). The four remaining entries point at the in-flight JGC-473
+	// branches on the developer's fork; once each plugin's JGC-473 PR merges, drop its replace
+	// and re-pin the require to the merged pseudo-version.
+	github.com/jfrog/jfrog-cli-application => github.com/ehl-jf/jfrog-cli-application v0.0.0-20260601130646-2b10f4d44e18
+	github.com/jfrog/jfrog-cli-artifactory => github.com/ehl-jf/jfrog-cli-artifactory v0.0.0-20260601130812-b9d4d6f3c130
+	github.com/jfrog/jfrog-cli-evidence => github.com/ehl-jf/jfrog-cli-evidence v0.0.0-20260601133553-b6002662cf5b
+	github.com/jfrog/jfrog-cli-security => github.com/ehl-jf/jfrog-cli-security v0.0.0-20260601133502-eaed9de05244
 	// Should not be updated to 0.2.0-beta.2 due to a bug (https://github.com/jfrog/jfrog-cli-core/pull/372)
 	github.com/pkg/term => github.com/pkg/term v1.1.0
 )
@@ -15,15 +25,15 @@ require (
 	github.com/buger/jsonparser v1.2.0
 	github.com/gocarina/gocsv v0.0.0-20260523204920-c264028e67ea
 	github.com/jfrog/archiver/v3 v3.6.3
-	github.com/jfrog/build-info-go v1.13.1-0.20260526201157-3dd942bd9e1f
+	github.com/jfrog/build-info-go v1.13.1-0.20260528065004-80409c046540
 	github.com/jfrog/gofrog v1.7.6
 	github.com/jfrog/jfrog-cli-application v1.0.2-0.20260511133105-55a0ab56fd64
-	github.com/jfrog/jfrog-cli-artifactory v0.8.1-0.20260527043943-fdf755c4f4c2
-	github.com/jfrog/jfrog-cli-core/v2 v2.60.1-0.20260528061115-b41c87af0194
+	github.com/jfrog/jfrog-cli-artifactory v0.8.1-0.20260528073225-e2d59f90c8c6
+	github.com/jfrog/jfrog-cli-core/v2 v2.60.1-0.20260601130310-8d52a530da18
 	github.com/jfrog/jfrog-cli-evidence v0.9.4
-	github.com/jfrog/jfrog-cli-platform-services v1.10.1-0.20260430094150-ce7d9b371c6f
+	github.com/jfrog/jfrog-cli-platform-services v1.10.1-0.20260601130653-9cc43c1ccd4a
 	github.com/jfrog/jfrog-cli-security v1.29.2
-	github.com/jfrog/jfrog-client-go v1.55.1-0.20260527095031-a0b759bcd723
+	github.com/jfrog/jfrog-client-go v1.55.1-0.20260528115006-6ca9682a3255
 	github.com/jszwec/csvutil v1.10.0
 	github.com/moby/moby/api v1.54.2
 	github.com/spf13/viper v1.21.0
